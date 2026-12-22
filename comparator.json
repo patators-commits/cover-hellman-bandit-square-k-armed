@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CoverHellmanBanditSquareKArmed.poisson_implies_unique_cesaro_limit",
+    "CoverHellmanBanditSquareKArmed.interior_square_regret_and_ht_cutoff",
+    "CoverHellmanBanditSquareKArmed.modular_checkpoint_period_formula",
+    "CoverHellmanBanditSquareKArmed.symmetric_diagonal_gateway_rate_breakthrough",
+    "CoverHellmanBanditSquareKArmed.k_armed_calibrated_bound_and_S_eq_K_tightness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
