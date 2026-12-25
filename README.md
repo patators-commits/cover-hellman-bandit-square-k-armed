@@ -1,39 +1,17 @@
-# Cover–Hellman Finite-Memory Bandit Theory II: Interior-Square Ceilings, Modular Checkpoints, Diagonal Gateways, and $K$-Armed Bounds
+# Cover–Hellman Finite-Memory Bandit Automaton Dynamics: Poisson–Cesàro Bridge, `K`-Armed Cyclic WSLS Exact Regret, Stationary Converse Obstruction, and Checkpoint Green Occupancy
 
 [![ORCID 0009-0001-8385-9704](https://img.shields.io/badge/ORCID-0009--0001--8385--9704-a6ce39)](https://orcid.org/0009-0001-8385-9704)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Unconditional **Lean 4.37.1 + Mathlib v4.37.1** sequel to `cover-hellman-deterministic-bandit`, formalizing the straddling interior-square ($0 < q \le 1/2 \le p < 1$) regret ceiling, modular checkpoint multiplication, the symmetric-diagonal gateway exponent $a - a^2/(2b) > a/2$, and $K$-armed finite-memory minimax bounds.
+Unconditional **Lean 4.37.1 + Mathlib v4.37.1** (`0 sorry`, `0 native_decide`) formalization of deterministic `S`-state, `K`-armed time-invariant bandit automata (`Automaton S K`).
 
-- **Author:** Aleksei Voskresenskii ([ORCID `0009-0001-8385-9704`](https://orcid.org/0009-0001-8385-9704))
-- **Toolchain:** `leanprover/lean4:v4.37.1` + `mathlib4` `v4.37.1`
-- **Verification Kernels:** `Lean` (`v4.37.1`), `con-ron`, and `NanoDa` via `lake comparator`
-- **Axioms:** `propext`, `Classical.choice`, `Quot.sound` (`0` `sorry`s in proof modules, `0` `native_decide`)
-- **License:** Apache-2.0
+## Main Formalized Theorems (`Challenge.lean` / `Solution.lean`)
 
----
-
-## Advertised Theorems (`Challenge.lean` / `Solution.lean`)
-
-1. **`CoverHellmanBanditSquareKArmed.poisson_implies_unique_cesaro_limit`** — Poisson-equation sufficiency and uniqueness for finite-horizon Cesàro limits.
-2. **`CoverHellmanBanditSquareKArmed.interior_square_regret_and_ht_cutoff`** — interior-square regret ceiling and `1/min(q,1-p) < γ(p,q)` cutoff.
-3. **`CoverHellmanBanditSquareKArmed.modular_checkpoint_period_formula`** — closed-form multi-span checkpoint multiplier `(1-x)^|bs| / x^(∑ bs)`.
-4. **`CoverHellmanBanditSquareKArmed.symmetric_diagonal_gateway_rate_breakthrough`** — `a/2 < a - a²/(2b) ≤ b/2` on `p + q = 1`.
-5. **`CoverHellmanBanditSquareKArmed.k_armed_calibrated_bound_and_S_eq_K_tightness`** — `K`-armed minimax lower bound and exact `S = K` cyclic WSLS match.
-
----
-
-## Repository Structure
-
-- `Challenge.lean` — standalone human-auditable statement surface importing only `Mathlib`.
-- `Solution.lean` — exports all proved theorems matching `Challenge.lean` and `comparator.json`.
-- `CoverHellmanBanditSquareKArmed/Defs.lean` — shared transparent definitions matching `Challenge.lean` definitionally.
-- `CoverHellmanBanditSquareKArmed/Core.lean` — complete machine-checked proof development (`0 sorry`, `0 native_decide`).
-- `CoverHellmanBanditSquareKArmed.lean` — top-level bridge connecting `CoverHellmanBanditSquareKArmed/Core.lean` to the `Challenge.lean` surface.
-- `comparator.json` — `lake comparator` verification contract.
-- `formalization.yaml` — Palomar `v0.4` formalization metadata.
-
----
+1. **`CoverHellmanBanditSquareKArmed.poisson_cesaro_and_stationary_ergodic_bridge`** — Exact finite-horizon Cesàro invariance under stationary distributions `IsStationary A θ π` and discrete Poisson-equation sufficiency for universal Cesàro convergence (`Tendsto ... atTop (𝓝 c)`), limit uniqueness, and stationary reward identity across all initial states `i : Fin S`.
+2. **`CoverHellmanBanditSquareKArmed.k_armed_cyclic_wsls_automaton_exact_stationary_regret`** — Explicit `K`-state, `K`-armed cyclic Win-Stay Lose-Shift automaton `cyclicWSLS K` on `bestPlusOneEnv K p q a`: proves stationary balance for `π_wsls K p q a`, exact stationary regret `cyclicLoss K p q`, explicit cyclic Poisson potential, and universal Cesàro convergence from every initial state `i : Fin K`.
+3. **`CoverHellmanBanditSquareKArmed.universal_kernel_comparison`** — Universal single-step transition-kernel likelihood-ratio sandwich `min(q/p, (1-p)/(1-q)) · transProb A θ i j ≤ transProb A θ' i j ≤ γ(p, q) · transProb A θ' i j` across all `θ, θ' ∈ [q, p]^K`.
+4. **`CoverHellmanBanditSquareKArmed.two_state_and_chain_automaton_unconditional_minimax_converse_refuted`** — Operational multichain obstruction (`frozen : Automaton 2 2`) showing that without structural ergodicity/unichain constraints, unrestricted stationary minimax floors (`UniversalStationaryFloor p q z`) fail for every `z > 0` (including `cyclicLoss 2 p q`, `(p - q)/(1 + γ)`, and `(p - q)/(1 + √γ)`).
+5. **`CoverHellmanBanditSquareKArmed.checkpoint_occupancy_theorem`** — Exact `L`-rung checkpoint sub-Markov Green occupancy characterization (`IsCheckpointOccupancy p Y L ν`): uniqueness of `ckOcc p Y j = p^j / Y^(j+1)`, closed-form total occupancy `my p Y L`, sharp two-regime exponential sandwich `max(1, p/Y)^(L-1) / Y ≤ ∑_{j < L} ν j ≤ max(1, p/Y)^L / |p - Y|`, and explicit rung attainment.
 
 ## Building and Verifying
 

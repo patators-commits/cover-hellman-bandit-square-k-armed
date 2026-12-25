@@ -2,9 +2,22 @@
 version: "v0.4"
 
 project:
-  name: "Cover-Hellman Finite-Memory Bandit Theory II: Interior-Square Ceilings, Modular Checkpoints, Diagonal Gateways, and K-Armed Bounds"
+  name: "Cover-Hellman Finite-Memory Bandit Automaton Dynamics: Poisson-Cesaro Bridge, K-Armed Cyclic WSLS Exact Regret, Stationary Converse Obstruction, and Checkpoint Green Occupancy"
   description: >-
-    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) advancing deterministic finite-memory bandit theory beyond outer-triangle converses: (1) exact Poisson-equation Cesaro convergence and limit uniqueness for S-state, K-armed deterministic automata; (2) interior-square (0 < q <= 1/2 <= p < 1) Pareto-fork squared-regret lower bound (p-q)^2 p^2 min(q, 1-p)^S and exact E_HT cutoff criterion max(q, 1-p) < p(1-q); (3) closed-form modular checkpoint period multiplication (1-x)^|bs| / x^(sum bs); (4) symmetric-diagonal (p+q=1) gateway exponent a - a^2/(2b) > a/2 refuting the E_HT/2 half-exponent conjecture; and (5) K-armed tree-calibrated minimax regret lower bound Klower(S, K, p, q) matching exact cyclic Win-Stay Lose-Shift loss at S = K.
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    of operational deterministic S-state, K-armed time-invariant bandit automata (Automaton S K):
+    (1) exact finite-horizon Cesaro invariance under stationary distributions and Poisson-equation
+    sufficiency for universal Cesaro convergence, limit uniqueness, and stationary reward identity;
+    (2) explicit K-state, K-armed cyclic Win-Stay Lose-Shift automaton (cyclicWSLS K) with proved
+    stationary distribution pi_wsls, exact stationary regret cyclicLoss(K, p, q), explicit cyclic
+    Poisson potential, and universal Cesaro convergence from every initial state;
+    (3) universal single-step transition-kernel likelihood-ratio sandwich with factor gamma(p, q);
+    (4) multichain stationary converse obstruction (frozen : Automaton 2 2) proving that without
+    an ergodicity/unichain restriction, worst-arm stationary regret across environments can vanish
+    and refutes unconditional stationary minimax floors; and
+    (5) exact L-rung checkpoint sub-Markov Green occupancy balance (IsCheckpointOccupancy),
+    uniqueness of ckOcc(p, Y, j) = p^j / Y^(j+1), and sharp two-regime exponential sandwich
+    max(1, p/Y)^(L-1)/Y <= sum_{j < L} nu_j <= max(1, p/Y)^L / |p - Y|.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -16,17 +29,18 @@ classification:
   msc2020: ['62L05', '94A15', '60J10']
 
 sources:
-  - title: "Interior-Square Regret Ceilings, Modular Checkpoint Automata, Diagonal Gateways, and K-Armed Finite-Memory Bandits"
+  - title: "Operational Finite-Memory Bandit Automaton Dynamics: K-Armed Cyclic Win-Stay Lose-Shift, Multichain Stationary Obstructions, and Checkpoint Green Occupancy"
     authors:
       - "Aleksei Voskresenskii"
     type: "original-proof"
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      Original sequel results extending deterministic time-invariant finite-memory bandit
-      theory to the straddling interior square 0 < q <= 1/2 <= p < 1, modular checkpoint
-      schedules, the symmetric-diagonal gateway exponent a - a^2/(2b) > a/2, and K-armed
-      finite-memory minimax bounds matching S = K cyclic Win-Stay Lose-Shift.
+      Formalizes operational S-state, K-armed deterministic bandit automaton dynamics:
+      the Poisson-Cesaro stationary bridge, exact K-armed cyclic Win-Stay Lose-Shift
+      stationary regret and universal Cesaro convergence, single-step kernel likelihood-ratio
+      bounds, multichain stationary-floor impossibility without ergodicity constraints, and
+      L-rung checkpoint Green occupancy balance and two-regime exponential bounds.
   - title: "The Two-Armed-Bandit Problem with Time-Invariant Finite Memory"
     authors:
       - "Thomas M. Cover"
@@ -35,17 +49,20 @@ sources:
     type: "paper"
     location: "IEEE Transactions on Information Theory, 16(2):185-195, 1970"
     relationship: "background"
-    note: "Foundational finite-memory time-invariant bandit problem."
-    author_endorsement: "not-contacted" 
+    note: "Foundational time-invariant finite-memory bandit framework."
+    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/patators-commits/cover-hellman-deterministic-bandit"
     relationship: "builds-on"
-    note: "Complements the outer-triangle and universal strict randomization-gap formalization with interior-square, diagonal-gateway, modular-checkpoint, and K-armed results." 
+    note: "Complements the 2-armed deterministic unichain formalization with explicit K-armed cyclic WSLS dynamics, multichain stationary-converse obstructions, and checkpoint Green occupancy."
 
 status:
   scope: >-
-    Unconditionally proves all five advertised theorems in Challenge.lean (plus trap-free exit-word bounds, non-unichain gauge-cut elimination algebra, and quantifier counterexamples in CoreSquare.lean and CoreGateway.lean) using zero sorry and only standard Lean axioms.
+    Unconditionally proves all five advertised theorems in Challenge.lean directly on operational
+    Automaton S K and checkpoint Green-kernel definitions (plus auxiliary interior-square and
+    diagonal-gateway algebra in CoreSquare.lean and CoreGateway.lean) with zero sorry, zero
+    native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -62,18 +79,19 @@ automation:
         - "gemini-4-carbon"
       framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
       tool_setup: >-
-        Adversarial multi-model mathematical proof synthesis, automated rational/exact
-        counterexample falsification suite, quantifier court auditing, and complete
-        Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake comparator
-        (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
+        Adversarial multi-model mathematical proof synthesis, automated rational Markov-chain
+        falsification suite, quantifier court auditing, and complete Lean 4.37.1 + Mathlib v4.37.1
+        formalization verified via lake comparator (Lean kernel, con-ron, and NanoDa) with zero
+        sorry and zero native_decide.
       cost:
         wall_time: "1 day"
         spend_usd: "subscription-based"
         hardware: "Linux 12-thread verification node + local Windows workstation"
       prompting_notes: >-
-        Independent cross-architecture rounds audited candidate theorems against exact
-        counterexamples before pinning statement quantifiers and synthesizing complete
-        sorry-free Lean 4 proofs.
+        Adversarial audit eliminated postulated fork and calibration hypotheses in favor of
+        explicit Automaton S K transition dynamics, uncovered the absorbing multichain obstruction
+        to unrestricted stationary minimax converses, and solved the L-rung checkpoint Green
+        occupancy balance equations exactly.
   spend_usd: "subscription-based"
   notes: >-
     Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
@@ -87,40 +105,39 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Self-assessed prior to submission under the author's direction: audited every
-    definition and theorem signature in Challenge.lean for non-vacuity and exact
-    quantifier alignment against the cited mathematical sources, verified absence of
-    sorry, native_decide, or custom axioms across all proof modules, and checked
-    definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
+    Human author self-assessment by Aleksei Voskresenskii: audited every Automaton S K and
+    checkpoint occupancy definition and theorem signature in Challenge.lean for operational
+    completeness and non-vacuity, verified zero sorry, zero native_decide, and standard axioms
+    only, and checked Challenge-Solution compatibility via lake comparator.
 
 alignment:
   namespace: "CoverHellmanBanditSquareKArmed"
   statements:
-    - source: "Poisson-to-Cesaro convergence and limit uniqueness for K-armed automata"
-      lean: "CoverHellmanBanditSquareKArmed.poisson_implies_unique_cesaro_limit"
+    - source: "Poisson-Cesaro convergence, limit uniqueness, and stationary ergodic bridge for Automaton S K"
+      lean: "CoverHellmanBanditSquareKArmed.poisson_cesaro_and_stationary_ergodic_bridge"
       module: "Solution"
       status: "proved"
-      note: "Proves Poisson potential implies unique finite-horizon Cesaro limit."
-    - source: "Interior-square squared-regret ceiling and E_HT cutoff criterion"
-      lean: "CoverHellmanBanditSquareKArmed.interior_square_regret_and_ht_cutoff"
+      note: "Proves finite-horizon stationary Cesaro invariance and Poisson sufficiency for universal Cesaro convergence and stationary expectation."
+    - source: "Exact K-armed cyclic Win-Stay Lose-Shift stationary regret and universal Cesaro convergence"
+      lean: "CoverHellmanBanditSquareKArmed.k_armed_cyclic_wsls_automaton_exact_stationary_regret"
       module: "Solution"
       status: "proved"
-      note: "Proves (p-q)^2 p^2 min(q, 1-p)^S <= regret^2 and 1/base < gamma iff max(q, 1-p) < p(1-q)."
-    - source: "Modular checkpoint schedule period identity"
-      lean: "CoverHellmanBanditSquareKArmed.modular_checkpoint_period_formula"
+      note: "Constructs cyclicWSLS K and proves exact stationary distribution pi_wsls, regret cyclicLoss(K, p, q), and universal Cesaro limit."
+    - source: "Universal single-step transition-kernel likelihood-ratio sandwich"
+      lean: "CoverHellmanBanditSquareKArmed.universal_kernel_comparison"
       module: "Solution"
       status: "proved"
-      note: "Proves checkpointRun multiplies by (1-x)^|bs| / x^(sum bs)."
-    - source: "Symmetric-diagonal gateway rate a - a^2/(2b) > a/2"
-      lean: "CoverHellmanBanditSquareKArmed.symmetric_diagonal_gateway_rate_breakthrough"
+      note: "Proves min(q/p, (1-p)/(1-q)) <= transProb ratio <= gamma(p, q) with arm-local equality."
+    - source: "Multichain stationary converse obstruction on Automaton 2 2"
+      lean: "CoverHellmanBanditSquareKArmed.two_state_and_chain_automaton_unconditional_minimax_converse_refuted"
       module: "Solution"
       status: "proved"
-      note: "Refutes the half-exponent conjecture on p + q = 1 and characterizes the golden-ratio threshold."
-    - source: "K-armed calibrated minimax bound and S = K cyclic tightness"
-      lean: "CoverHellmanBanditSquareKArmed.k_armed_calibrated_bound_and_S_eq_K_tightness"
+      note: "Proves unrestricted stationary worst-arm floors collapse to z <= 0 via absorbing Automaton 2 2."
+    - source: "L-rung checkpoint Green occupancy balance, uniqueness, and two-regime exponential sandwich"
+      lean: "CoverHellmanBanditSquareKArmed.checkpoint_occupancy_theorem"
       module: "Solution"
       status: "proved"
-      note: "Proves worst-arm regret >= Klower(S, K, p, q) and Klower(K, K, p, q) = cyclicLoss(K, p, q)."
+      note: "Proves ckOcc uniquely solves IsCheckpointOccupancy and satisfies sharp two-regime exponential bounds."
 
 acknowledgements: >-
   Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

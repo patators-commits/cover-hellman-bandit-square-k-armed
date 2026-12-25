@@ -2,11 +2,11 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "CoverHellmanBanditSquareKArmed.poisson_implies_unique_cesaro_limit",
-    "CoverHellmanBanditSquareKArmed.interior_square_regret_and_ht_cutoff",
-    "CoverHellmanBanditSquareKArmed.modular_checkpoint_period_formula",
-    "CoverHellmanBanditSquareKArmed.symmetric_diagonal_gateway_rate_breakthrough",
-    "CoverHellmanBanditSquareKArmed.k_armed_calibrated_bound_and_S_eq_K_tightness"
+    "CoverHellmanBanditSquareKArmed.poisson_cesaro_and_stationary_ergodic_bridge",
+    "CoverHellmanBanditSquareKArmed.k_armed_cyclic_wsls_automaton_exact_stationary_regret",
+    "CoverHellmanBanditSquareKArmed.universal_kernel_comparison",
+    "CoverHellmanBanditSquareKArmed.two_state_and_chain_automaton_unconditional_minimax_converse_refuted",
+    "CoverHellmanBanditSquareKArmed.checkpoint_occupancy_theorem"
   ],
   "definition_names": [],
   "permitted_axioms": [
