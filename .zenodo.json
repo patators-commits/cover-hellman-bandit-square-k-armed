@@ -1,0 +1,37 @@
+{
+  "title": "Cover-Hellman Finite-Memory Bandit Automaton Dynamics: Poisson-Cesaro Bridge, K-Armed Cyclic WSLS Exact Regret, Stationary Converse Obstruction, and Checkpoint Green Occupancy",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) of operational deterministic S-state, K-armed time-invariant bandit automata (Automaton S K): (1) exact finite-horizon Cesaro invariance under stationary distributions and Poisson-equation sufficiency for universal Cesaro convergence, limit uniqueness, and stationary reward identity; (2) explicit K-state, K-armed cyclic Win-Stay Lose-Shift automaton (cyclicWSLS K) with proved stationary distribution pi_wsls, exact stationary regret cyclicLoss(K, p, q), explicit cyclic Poisson potential, and universal Cesaro convergence from every initial state; (3) universal single-step transition-kernel likelihood-ratio sandwich with factor gamma(p, q); (4) multichain stationary converse obstruction (frozen : Automaton 2 2) proving that without an ergodicity/unichain restriction, worst-arm stationary regret across environments can vanish and refutes unconditional stationary minimax floors; and (5) exact L-rung checkpoint sub-Markov Green occupancy balance (IsCheckpointOccupancy), uniqueness of ckOcc(p, Y, j) = p^j / Y^(j+1), and sharp two-regime exponential sandwich max(1, p/Y)^(L-1)/Y &lt;= sum_{j &lt; L} nu_j &lt;= max(1, p/Y)^L / |p - Y|.</p><p>Verified in Lean 4.37.1 + Mathlib v4.37.1 with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, connected to the Action Sufficiency formal research program (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Action Sufficiency Theory",
+    "cs.IT",
+    "math.ST",
+    "cs.LG",
+    "MSC 62L05",
+    "MSC 94A15",
+    "MSC 60J10"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/cover-hellman-bandit-square-k-armed",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
